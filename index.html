@@ -728,6 +728,73 @@ function observeAll(){
   });
 }
 setTimeout(observeAll,120);
+/* ===========================
+   TRANSLATIONS
+=========================== */
+
+const translations = {
+  en: {
+    "nav.home": "Home",
+    "nav.skills": "Skills",
+    "nav.experience": "Experience",
+    "nav.projects": "Projects",
+    "nav.publication": "Publication",
+    "nav.education": "Education",
+    "nav.contact": "Contact",
+
+    "hero.avail": "Open to Opportunities",
+    "hero.title": "Computational Biologist",
+    "hero.title2": "Bioinformatics Scientist",
+    "hero.summary": "Trained across clinical genomics and computational cancer biology, with hands-on experience in scRNA-seq analysis, GRN modelling, spatial data interpretation, and explainable AI. Motivated to translate large-scale omics data into mechanistic understanding of tumour biology and therapeutic response.",
+    "hero.cta1": "Get in Touch"
+  },
+
+  fr: {
+    "nav.home": "Accueil",
+    "nav.skills": "Compétences",
+    "nav.experience": "Expérience",
+    "nav.projects": "Projets",
+    "nav.publication": "Publications",
+    "nav.education": "Formation",
+    "nav.contact": "Contact",
+
+    "hero.avail": "Disponible pour de nouvelles opportunités",
+    "hero.title": "Biologiste computationnelle",
+    "hero.title2": "Scientifique en bioinformatique",
+    "hero.summary": "Formée en génomique clinique et en biologie computationnelle du cancer, avec une expérience pratique en analyse scRNA-seq, modélisation des réseaux de régulation génique, interprétation de données spatiales et intelligence artificielle explicable. Motivée à transformer les données omiques à grande échelle en connaissances mécanistiques sur la biologie tumorale et la réponse thérapeutique.",
+    "hero.cta1": "Me contacter"
+  }
+};
+
+/* ===========================
+   LANGUAGE SWITCHER
+=========================== */
+
+function setLang(lang) {
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  document.getElementById("btnEN").classList.toggle("active", lang === "en");
+  document.getElementById("btnFR").classList.toggle("active", lang === "fr");
+
+  localStorage.setItem("language", lang);
+}
+
+/* Load saved language or browser language */
+
+const savedLang = localStorage.getItem("language");
+
+if (savedLang) {
+  setLang(savedLang);
+} else {
+  const browserLang = navigator.language.startsWith("fr") ? "fr" : "en";
+  setLang(browserLang);
+}
 </script>
 </body>
 </html>
