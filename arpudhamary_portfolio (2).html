@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arpudhamary Vincent Doss | Computational Biologist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --indigo:#2d4fb5;--indigo-l:#4a6fd4;
+  --pink:#d4145a;--cyan:#0077a8;--amber:#b45309;
+  --accent:#1e6fa8;
+  --bg:#dff0f8;--bg2:#cce6f4;--bg3:#b8d9ed;
+  --card:#ffffff;
+  --glass:rgba(255,255,255,0.75);
+  --border:rgba(30,111,168,0.15);
+  --text:#0f2a3d;--muted:#3d6070;--muted2:#6d8fa0;
+  --font-h:'Syne',sans-serif;--font-b:'DM Sans',sans-serif;
+  --shadow:0 2px 18px rgba(0,80,130,0.08);
+  --shadow-hover:0 10px 40px rgba(0,80,130,0.15);
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--pink),var(--indigo-l));border-radius:4px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;cursor:none}
+a{text-decoration:none;color:inherit}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.02;pointer-events:none;z-index:9999}
+
+/* CURSOR */
+#cursor-dot{width:8px;height:8px;background:var(--pink);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:10001;transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(212,20,90,.4)}
+#cursor-ring{width:36px;height:36px;border:1.5px solid rgba(212,20,90,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9998;transition:opacity .7s,visibility .7s}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-initials{font-family:var(--font-h);font-size:clamp(4rem,12vw,8rem);font-weight:800;background:linear-gradient(135deg,var(--indigo),var(--pink),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pulse-scale 1.4s ease-in-out infinite alternate}
+@keyframes pulse-scale{from{transform:scale(1)}to{transform:scale(1.06)}}
+.loader-bar-wrap{width:200px;height:3px;background:rgba(0,0,0,.1);border-radius:4px;margin-top:2rem;overflow:hidden}
+.loader-bar{height:100%;background:linear-gradient(90deg,var(--indigo-l),var(--pink),var(--cyan),var(--amber));background-size:300%;border-radius:4px;animation:loader-fill 2s ease forwards,gradient-shift 1.5s linear infinite}
+@keyframes loader-fill{from{width:0}to{width:100%}}
+@keyframes gradient-shift{0%{background-position:0%}100%{background-position:200%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:68px;background:rgba(223,240,248,0.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transform:translateY(-100%);animation:nav-down .6s .5s cubic-bezier(.22,1,.36,1) forwards;box-shadow:0 1px 20px rgba(0,80,130,.07)}
+@keyframes nav-down{to{transform:translateY(0)}}
+.nav-logo{font-family:var(--font-h);font-weight:800;font-size:1.1rem;background:linear-gradient(90deg,var(--indigo),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--font-h);font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;position:relative;padding-bottom:3px;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:linear-gradient(90deg,var(--indigo),var(--pink));transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.nav-ham span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding:6rem 5vw}
+.section-label{font-family:var(--font-h);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;display:flex;align-items:center;gap:.6rem}
+.section-label::before{content:'';width:24px;height:1.5px;background:var(--accent);display:block}
+.section-title{font-family:var(--font-h);font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:1rem;color:var(--text)}
+.section-desc{color:var(--muted);font-size:1rem;max-width:600px;line-height:1.7}
+
+/* REVEAL */
+.reveal{opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.from-bottom{transform:translateY(50px)}
+.reveal.from-left{transform:translateX(-50px)}
+.reveal.from-right{transform:translateX(50px)}
+.reveal.visible{opacity:1;transform:none}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding-top:100px}
+.hero-avail{display:inline-flex;align-items:center;gap:.5rem;background:rgba(45,79,181,.08);border:1px solid rgba(45,79,181,.2);border-radius:100px;padding:.35rem 1rem;font-size:.8rem;font-weight:600;color:var(--indigo);margin-bottom:1.5rem}
+.hero-avail-dot{width:7px;height:7px;border-radius:50%;background:var(--indigo);animation:blink 1.4s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-name{font-family:var(--font-h);font-size:clamp(2.8rem,5.5vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;background:linear-gradient(135deg,var(--text) 10%,var(--indigo) 45%,var(--pink) 80%,var(--amber));background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer-name 5s linear infinite;margin-bottom:.5rem}
+@keyframes shimmer-name{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-title{font-family:var(--font-h);font-size:1.05rem;font-weight:500;color:var(--muted);margin-bottom:.75rem;letter-spacing:.02em}
+.hero-title span{color:var(--pink)}
+.hero-summary{font-size:.9rem;color:var(--muted);line-height:1.7;max-width:480px;margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{padding:.75rem 1.75rem;border-radius:50px;background:linear-gradient(135deg,var(--indigo),var(--pink));color:#fff;font-family:var(--font-h);font-weight:700;font-size:.9rem;border:none;cursor:none;box-shadow:0 4px 20px rgba(212,20,90,.2);transition:transform .2s,box-shadow .2s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,20,90,.35)}
+.btn-outline{padding:.75rem 1.75rem;border-radius:50px;background:var(--card);color:var(--text);font-family:var(--font-h);font-weight:700;font-size:.9rem;border:1.5px solid var(--border);cursor:none;box-shadow:var(--shadow);transition:border-color .2s,color .2s;display:inline-block}
+.btn-outline:hover{border-color:var(--indigo);color:var(--indigo)}
+
+/* HERO CARD */
+.hero-card-wrap{display:flex;align-items:center;justify-content:center;position:relative}
+.hero-orb{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(ellipse,rgba(45,79,181,.12),transparent 70%);filter:blur(50px);animation:orb-float 6s ease-in-out infinite alternate}
+@keyframes orb-float{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-18px)}}
+.spin-ring{position:absolute;width:260px;height:260px;border-radius:50%;border:2px dashed rgba(45,79,181,.2);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-ring-2{position:absolute;width:310px;height:310px;border-radius:50%;border:1px dashed rgba(212,20,90,.15);animation:spin 28s linear infinite reverse}
+.hero-card{position:relative;z-index:2;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem 2rem;box-shadow:var(--shadow-hover);text-align:center;width:265px;animation:card-float 5s ease-in-out infinite alternate}
+@keyframes card-float{0%{transform:translateY(0) rotateX(0deg) rotateY(0deg)}50%{transform:translateY(-12px) rotateX(3deg) rotateY(5deg)}100%{transform:translateY(-6px) rotateX(-2deg) rotateY(-4deg)}}
+.card-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--indigo-l),var(--pink));display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:var(--font-h);font-size:1.8rem;font-weight:800;color:#fff;box-shadow:0 8px 25px rgba(45,79,181,.25)}
+.card-name{font-family:var(--font-h);font-weight:700;font-size:1rem;margin-bottom:.2rem;color:var(--text)}
+.card-role{font-size:.72rem;color:var(--muted);margin-bottom:1.5rem}
+.card-stats{display:flex;justify-content:space-around}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--font-h);font-size:1.35rem;font-weight:800;color:var(--indigo)}
+.stat-lbl{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;padding:1.4rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg3);position:relative;z-index:1}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:marquee-scroll 30s linear infinite}
+@keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{font-family:var(--font-h);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);white-space:nowrap;display:flex;align-items:center;gap:.8rem}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--pink);flex-shrink:0}
+
+/* SKILLS */
+#skills{background:var(--bg2)}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem}
+.skill-group-title{font-family:var(--font-h);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:1.5rem}
+
+/* SKILL LINES — no numbers, just a clean line */
+.skill-item{margin-bottom:1.1rem}
+.skill-name{font-size:.875rem;font-weight:500;color:var(--text);margin-bottom:.4rem;display:block}
+.skill-track{height:4px;background:rgba(0,80,130,.1);border-radius:4px;overflow:hidden}
+.skill-fill{height:100%;border-radius:4px;width:0;background:linear-gradient(90deg,var(--indigo-l),var(--cyan));transition:width 1.3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.skill-fill.done::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shimmer-bar .8s ease .1s forwards;transform:translateX(-100%)}
+@keyframes shimmer-bar{to{transform:translateX(100%)}}
+
+/* INTEREST TAGS */
+.interest-grid{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
+.interest-tag{padding:.4rem 1rem;border-radius:100px;border:1.5px solid rgba(45,79,181,.25);background:rgba(45,79,181,.06);font-size:.8rem;font-weight:600;font-family:var(--font-h);color:var(--indigo);transition:transform .2s,box-shadow .2s}
+.interest-tag:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(45,79,181,.12)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
+.chip{padding:.32rem .85rem;border-radius:100px;border:1px solid var(--border);font-size:.74rem;font-weight:600;font-family:var(--font-h);color:var(--muted);background:var(--card);box-shadow:var(--shadow);transition:transform .25s,color .2s,border-color .2s,box-shadow .2s;cursor:default}
+.chip:hover{transform:translateY(-4px);color:var(--indigo);border-color:rgba(45,79,181,.3);box-shadow:0 6px 18px rgba(45,79,181,.1)}
+
+/* SOFT SKILLS */
+.soft-grid{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.soft-chip{padding:.45rem 1rem;border-radius:100px;border:1px solid rgba(212,20,90,.2);background:rgba(212,20,90,.05);color:var(--text);font-family:var(--font-h);font-size:.8rem;font-weight:600;transition:transform .2s,box-shadow .2s;box-shadow:var(--shadow)}
+.soft-chip:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(212,20,90,.1)}
+
+/* TIMELINE */
+.timeline{position:relative;margin-top:3.5rem;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--indigo-l),var(--pink),var(--cyan),var(--amber));border-radius:2px}
+.tl-item{position:relative;margin-bottom:2.5rem;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;cursor:default}
+.tl-item::before{content:'';position:absolute;left:-2.6rem;top:1.75rem;width:12px;height:12px;border-radius:50%;background:var(--pink);border:2px solid var(--bg);box-shadow:0 0 8px rgba(212,20,90,.3)}
+.tl-item:hover{transform:translateX(8px);box-shadow:var(--shadow-hover)}
+.tl-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.tl-date{font-size:.68rem;font-family:var(--font-h);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);background:rgba(180,83,9,.07);padding:.2rem .65rem;border-radius:100px}
+.tl-location{font-size:.68rem;color:var(--muted)}
+.tl-title{font-family:var(--font-h);font-size:1.05rem;font-weight:700;margin-bottom:.2rem;color:var(--text)}
+.tl-company{font-size:.85rem;color:var(--pink);font-weight:600;margin-bottom:.7rem}
+.tl-desc{font-size:.875rem;color:var(--muted);line-height:1.65;padding-left:1.1rem}
+.tl-desc li{margin-top:.3rem}
+.tl-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.tl-tag{font-size:.62rem;font-weight:700;font-family:var(--font-h);text-transform:uppercase;letter-spacing:.1em;padding:.18rem .55rem;border-radius:4px;background:rgba(45,79,181,.08);color:var(--indigo)}
+
+/* PROJECTS */
+#projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s;cursor:default}
+.proj-card::before{content:'';position:absolute;top:0;left:-100%;right:100%;height:2.5px;background:linear-gradient(90deg,var(--indigo),var(--pink),var(--cyan));transition:left .4s,right .4s}
+.proj-card:hover::before{left:0;right:0}
+.proj-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-hover)}
+.proj-emoji{font-size:2rem;margin-bottom:.7rem;display:block}
+.proj-name{font-family:var(--font-h);font-size:.95rem;font-weight:700;margin-bottom:.45rem;color:var(--text)}
+.proj-desc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:.9rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.proj-tag{font-size:.62rem;font-family:var(--font-h);font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.18rem .5rem;border-radius:4px;background:rgba(0,119,168,.08);color:var(--cyan);border:1px solid rgba(0,119,168,.2)}
+
+/* PUBLICATION */
+#publication{background:var(--bg2)}
+.pub-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem 2rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pub-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--indigo-l),var(--pink))}
+.pub-icon{font-size:1.6rem;margin-bottom:.75rem}
+.pub-title{font-family:var(--font-h);font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.5rem;line-height:1.5}
+.pub-authors{font-size:.8rem;color:var(--muted);margin-bottom:.4rem;font-style:italic}
+.pub-journal{font-size:.78rem;font-family:var(--font-h);font-weight:700;color:var(--indigo);margin-bottom:.4rem}
+.pub-doi{font-size:.75rem;color:var(--cyan)}
+
+/* EDUCATION */
+#education{background:var(--bg)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;box-shadow:var(--shadow);transition:border-color .25s,transform .25s,box-shadow .25s;cursor:default}
+.edu-card:hover{border-color:rgba(45,79,181,.25);transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.edu-icon{font-size:1.8rem;margin-bottom:.75rem}
+.edu-degree{font-family:var(--font-h);font-size:1rem;font-weight:700;margin-bottom:.25rem;color:var(--text)}
+.edu-institution{font-size:.85rem;color:var(--pink);font-weight:600;margin-bottom:.4rem}
+.edu-dates{font-size:.72rem;color:var(--muted);margin-bottom:.5rem}
+.edu-gpa{display:inline-block;font-size:.74rem;font-family:var(--font-h);font-weight:700;padding:.22rem .7rem;border-radius:100px;background:rgba(180,83,9,.07);color:var(--amber)}
+.edu-courses{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.6rem}
+
+.awards-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.award-badge{display:flex;align-items:flex-start;gap:.75rem;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;box-shadow:var(--shadow)}
+.award-icon{font-size:1.4rem;flex-shrink:0}
+.award-name{font-family:var(--font-h);font-size:.82rem;font-weight:700;color:var(--text)}
+.award-inst{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+
+.lang-grid{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.lang-badge{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.5rem 1.25rem;font-family:var(--font-h);font-weight:700;font-size:.85rem;box-shadow:var(--shadow);animation:lang-pulse 3s ease-in-out infinite;color:var(--text)}
+.lang-badge:nth-child(2){animation-delay:1s}
+.lang-badge:nth-child(3){animation-delay:2s}
+@keyframes lang-pulse{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 6px rgba(45,79,181,.06)}}
+.lang-level{font-size:.68rem;color:var(--muted);font-weight:400;margin-left:.2rem}
+
+/* CONTACT */
+#contact{background:var(--bg2)}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;align-items:center}
+.contact-card{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:.9rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;cursor:default}
+.contact-card:hover{transform:translateX(8px);box-shadow:var(--shadow-hover)}
+.contact-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ci-email{background:rgba(212,20,90,.08)}
+.ci-loc{background:rgba(0,119,168,.08)}
+.ci-avail{background:rgba(180,83,9,.08)}
+.ci-github{background:rgba(45,79,181,.08)}
+.ci-linkedin{background:rgba(0,119,168,.08)}
+.contact-label{font-size:.68rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.contact-val{font-size:.88rem;font-weight:600;font-family:var(--font-h);margin-top:.1rem;color:var(--text)}
+.ripple-wrap{display:flex;align-items:center;justify-content:center;position:relative;height:300px}
+.ripple-avatar{width:120px;height:120px;border-radius:50%;position:relative;z-index:2;background:linear-gradient(135deg,var(--indigo-l),var(--pink));display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:2.3rem;font-weight:800;color:#fff;box-shadow:0 10px 35px rgba(45,79,181,.2)}
+.ripple{position:absolute;border-radius:50%;border:1.5px solid rgba(45,79,181,.2);animation:ripple-expand 2.5s ease-out infinite}
+.ripple:nth-child(2){animation-delay:.85s}
+.ripple:nth-child(3){animation-delay:1.7s}
+@keyframes ripple-expand{0%{width:120px;height:120px;opacity:.8}100%{width:320px;height:320px;opacity:0}}
+
+footer{text-align:center;padding:2.5rem 5vw;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);position:relative;z-index:1;background:var(--bg3)}
+footer span{color:var(--pink)}
+
+/* LANG SWITCHER */
+.lang-switcher{display:flex;align-items:center;gap:.3rem;background:rgba(45,79,181,.07);border:1px solid var(--border);border-radius:100px;padding:.25rem .35rem;margin-left:1.5rem;flex-shrink:0}
+.lang-btn{font-family:var(--font-h);font-size:.72rem;font-weight:700;padding:.25rem .6rem;border-radius:100px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s;letter-spacing:.05em}
+.lang-btn.active{background:var(--indigo);color:#fff}
+.lang-btn:hover:not(.active){color:var(--indigo)}
+@media(max-width:960px){
+  #hero{grid-template-columns:1fr;text-align:center}
+  .hero-btns{justify-content:center}
+  .hero-summary{margin:0 auto 2rem}
+  .hero-card-wrap{display:none}
+  .skills-grid,.edu-grid,.awards-grid,.contact-layout{grid-template-columns:1fr}
+  .ripple-wrap{display:none}
+}
+@media(max-width:700px){
+  .projects-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-ham{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;inset:0;top:68px;background:var(--bg);padding:3rem 5vw;gap:2rem;z-index:999}
+  section{padding:4rem 5vw}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<div id="loader">
+  <div class="loader-initials">AVD</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="nav-logo">Arpudhamary V.</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" data-i18n="nav.home">Home</a></li>
+    <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+    <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+    <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+    <li><a href="#publication" data-i18n="nav.publication">Publication</a></li>
+    <li><a href="#education" data-i18n="nav.education">Education</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btnEN" onclick="setLang('en')">🇬🇧 EN</button>
+      <button class="lang-btn" id="btnFR" onclick="setLang('fr')">🇫🇷 FR</button>
+    </div>
+    <div class="nav-ham" id="navHam"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left reveal from-bottom">
+    <div class="hero-avail"><span class="hero-avail-dot"></span><span data-i18n="hero.avail">Open to Opportunities</span></div>
+    <h1 class="hero-name">Arpudhamary<br>Vincent Doss</h1>
+    <p class="hero-title"><span data-i18n="hero.title">Computational Biologist</span> &amp; <span data-i18n="hero.title2">Bioinformatics Scientist</span></p>
+    <p class="hero-summary" data-i18n="hero.summary">Trained across clinical genomics and computational cancer biology, with hands-on experience in scRNA-seq analysis, GRN modelling, spatial data interpretation, and explainable AI. Motivated to translate large-scale omics data into mechanistic understanding of tumour biology and therapeutic response.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="mailto:arpudhamaryv@gmail.com" data-i18n="hero.cta1">Get in Touch</a>
+      <a class="btn-outline" href="https://linkedin.com/in/arpudhamary-vincentdoss" target="_blank">LinkedIn →</a>
+    </div>
+  </div>
+  <div class="hero-card-wrap reveal from-right">
+    <div class="hero-orb"></div>
+    <div class="spin-ring"></div>
+    <div class="spin-ring-2"></div>
+    <div class="hero-card">
+      <div class="card-avatar">AV</div>
+      <div class="card-name">Arpudhamary V. D.</div>
+      <div class="card-role">Computational Biologist · France</div>
+      <div class="card-stats">
+        <div class="stat-item"><div class="stat-num">5+</div><div class="stat-lbl">Years Exp.</div></div>
+        <div class="stat-item"><div class="stat-num">3K+</div><div class="stat-lbl">Reports</div></div>
+        <div class="stat-item"><div class="stat-num">4</div><div class="stat-lbl">Awards</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="section-desc">Hands-on expertise in NGS analysis, multi-omics pipelines, machine learning, and bioinformatics tool development.</p>
+
+  <div class="skills-grid">
+    <div class="reveal from-left">
+      <div class="skill-group-title">Bioinformatics &amp; Omics</div>
+      <div id="skill-bars-bio"></div>
+    </div>
+    <div class="reveal from-right">
+      <div class="skill-group-title">Programming &amp; Computational Tools</div>
+      <div id="skill-bars-prog"></div>
+    </div>
+  </div>
+
+  <div class="reveal from-bottom" style="margin-top:2.5rem">
+    <div class="skill-group-title" style="color:var(--indigo)">Research Interests</div>
+    <div class="interest-grid">
+      <span class="interest-tag">🧬 Bioinformatics &amp; Omics</span>
+      <span class="interest-tag">💊 Precision Medicine</span>
+      <span class="interest-tag">🔁 Drug Repurposing</span>
+      <span class="interest-tag">🔗 Systems Biology</span>
+      <span class="interest-tag">🎗️ Cancer Biology</span>
+    </div>
+  </div>
+
+  <div class="reveal from-bottom" style="margin-top:2rem">
+    <div class="skill-group-title" style="color:var(--pink);margin-top:1rem">Soft Skills</div>
+    <div class="soft-grid">
+      <span class="soft-chip">Adaptability</span>
+      <span class="soft-chip">Teamwork &amp; Collaboration</span>
+      <span class="soft-chip">Analytical Thinking</span>
+      <span class="soft-chip">Attention to Detail</span>
+    </div>
+  </div>
+
+  <div class="reveal from-bottom" style="margin-top:2rem">
+    <div class="skill-group-title" style="color:var(--cyan);margin-top:1rem">Databases &amp; Tools</div>
+    <div class="chips" id="chip-cloud"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <p class="section-desc">From peptide research and clinical genomics to AI-driven drug repositioning — a multidisciplinary journey across computational biology.</p>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2 class="section-title">Research Projects</h2>
+  <p class="section-desc">Computational and experimental research spanning machine learning, image analysis, and systems biology modelling.</p>
+  <div class="projects-grid" id="proj-grid"></div>
+</section>
+
+<!-- PUBLICATION -->
+<section id="publication">
+  <div class="section-label">Research Output</div>
+  <h2 class="section-title">Publication</h2>
+  <p class="section-desc">Peer-reviewed research in computational cancer biology and molecular docking.</p>
+  <div style="margin-top:2.5rem" class="reveal from-bottom">
+    <div class="pub-card">
+      <div class="pub-icon">📄</div>
+      <div class="pub-title">Apoptotic-inducing factor 1 (AIF1) plays a critical role in cembranoid mediated apoptosis to control cancer: Molecular docking and dynamics study</div>
+      <div class="pub-authors">V. Arpudhamary, S. Priya, A. P. Muhammed Manzoor, Davoodbasha MubarakAli, Hemalatha Srinivasan</div>
+      <div class="pub-journal">Biocatalysis and Agricultural Biotechnology · October 2019</div>
+      <div class="pub-doi">DOI: 10.1016/j.bcab.2019.101343</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academia</div>
+  <h2 class="section-title">Education &amp; Recognition</h2>
+  <div class="edu-grid" id="edu-grid"></div>
+
+  <div style="margin-top:3rem">
+    <div class="skill-group-title" style="color:var(--amber)">Awards &amp; Honours</div>
+    <div class="awards-grid">
+      <div class="award-badge reveal from-left">
+        <div class="award-icon">🏆</div>
+        <div><div class="award-name">Outstanding Fellowship Grant</div><div class="award-inst">University of Lille · 2024</div></div>
+      </div>
+      <div class="award-badge reveal from-right">
+        <div class="award-icon">✈️</div>
+        <div><div class="award-name">Fellowship &amp; Relocation Grant</div><div class="award-inst">University of Lille · 2023</div></div>
+      </div>
+      <div class="award-badge reveal from-left">
+        <div class="award-icon">🎓</div>
+        <div><div class="award-name">Merit-cum-Means Scholarship</div><div class="award-inst">Ministry of Minority Affairs, Govt. of India · 2015</div></div>
+      </div>
+      <div class="award-badge reveal from-right">
+        <div class="award-icon">🥉</div>
+        <div><div class="award-name">4th Place – Poster Presentation</div><div class="award-inst">"Anticancer Compounds in Chewable Tobacco" · A.P.J. Abdul Kalam Innovation Centre · 2016</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem">
+    <div class="skill-group-title" style="color:var(--cyan)">Languages</div>
+    <div class="lang-grid">
+      <div class="lang-badge">🇬🇧 English <span class="lang-level">Professional</span></div>
+      <div class="lang-badge">🇫🇷 French <span class="lang-level">A1.2</span></div>
+      <div class="lang-badge">🇮🇳 Tamil <span class="lang-level">Native</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Connect</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact-layout">
+    <div>
+      <div class="contact-card reveal from-left">
+        <div class="contact-icon ci-email">📧</div>
+        <div><div class="contact-label">Email</div><div class="contact-val">arpudhamaryv@gmail.com</div></div>
+      </div>
+      <div class="contact-card reveal from-left" style="transition-delay:.1s">
+        <div class="contact-icon ci-linkedin">💼</div>
+        <div><div class="contact-label">LinkedIn</div><div class="contact-val">arpudhamary-vincentdoss</div></div>
+      </div>
+      <div class="contact-card reveal from-left" style="transition-delay:.2s">
+        <div class="contact-icon ci-loc">📍</div>
+        <div><div class="contact-label">Location</div><div class="contact-val">France · Open to Relocation</div></div>
+      </div>
+      <div class="contact-card reveal from-left" style="transition-delay:.3s">
+        <div class="contact-icon ci-avail">✅</div>
+        <div><div class="contact-label">Availability</div><div class="contact-val">Actively Seeking Roles</div></div>
+      </div>
+    </div>
+    <div class="ripple-wrap reveal from-right">
+      <div class="ripple"></div><div class="ripple"></div><div class="ripple"></div>
+      <div class="ripple-avatar">AV</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Crafted with ❤️ &nbsp;·&nbsp; <span>Arpudhamary Vincent Doss</span> &nbsp;·&nbsp; Computational Biologist &nbsp;·&nbsp; France
+</footer>
+
+<script>
+/* DATA */
+const skillsBio=[
+  {name:'RNA-seq / scRNA-seq Analysis',w:92},
+  {name:'DNA-seq & Variant Analysis (ACMG/AMP)',w:88},
+  {name:'Gene Regulatory Network (GRN) Modelling',w:80},
+  {name:'Drug Repositioning & Target Discovery',w:82},
+  {name:'Cell-Cell Communication Analysis',w:76},
+];
+const skillsProg=[
+  {name:'Python',w:88},
+  {name:'R',w:85},
+  {name:'Bash / Linux',w:80},
+  {name:'Machine Learning & Explainable AI',w:78},
+  {name:'Git / GitHub',w:82},
+  {name:'Snakemake & Docker',w:25},
+];
+const chips=[
+  'NCBI','TCGA','COSMIC','ClinVar','gnomAD','OncoKB','UCSC','dbSNP',
+  'OMIM','Franklin','Varsome','Varseak','BRCA Exchange','DrugBank','ZINC','PDB',
+  'Seurat','Scanpy','DESeq2','CellChat','GSEA','STAR','Bowtie2','IGV',
+  'Pandas','NumPy','Copasi','Napari','Empanada'
+];
+const experiences=[
+  {
+    title:'Student Intern – Computational Oncology',
+    company:'DISCO, UMR Canther 9020 CNRS · ONCOLille',
+    dates:'03/2025 – 07/2025',location:'France',
+    desc:[
+      'Designed workflow for drug repositioning based on GRNs, transcriptomics & Explainable AI.',
+      'Performed data collection, processing, scRNA-seq analysis and integrated GRN models with transcriptomic signatures for drug prediction.',
+      'Developed reproducible pipelines using Python and R for network inversion and transcriptomic analysis.'
+    ],
+    tags:['scRNA-seq','GRN','Drug Repositioning','XAI','Python','R']
+  },
+  {
+    title:'Student Intern – Glioblastoma Research',
+    company:'DISCO, UMR Canther 9020 CNRS · ONCOLille',
+    dates:'11/2024 – 12/2024',location:'France',
+    desc:[
+      'Drug repositioning for cancer using gene regulatory networks, transcriptomics, and explainable AI for Glioblastoma.',
+      'Conducted preliminary research on Glioblastoma datasets to understand subtype classification and heterogeneity shifts.'
+    ],
+    tags:['Glioblastoma','GRN','Drug Repositioning','Transcriptomics','XAI']
+  },
+  {
+    title:'Student Intern – Systems Biology',
+    company:'DYSCO, Phlam Lab · University of Lille',
+    dates:'04/2024 – 06/2024',location:'France',
+    desc:[
+      'Investigated cell-cell communication in Triple-Negative Breast Cancer to understand spatiotemporal phenotypic plasticity.',
+      'Performed feature selection to identify variables explaining phenotypic dynamics within a mathematical model.',
+      'Designed and executed simulations to evaluate cell-cell signalling and spatial interactions.'
+    ],
+    tags:['TNBC','CellChat','Feature Selection','Simulation','Mathematical Modelling']
+  },
+  {
+    title:'Biocurator',
+    company:'VELSERA (Pieriandx)',
+    dates:'09/2022 – 08/2023',location:'Pune, India',
+    desc:[
+      'Evaluated open-source databases (CTGov, ClinVar, gnomAD, EUGov) for variant annotation and review.',
+      'Documented genomic variant effects and their diagnostic, prognostic, and therapeutic relevance using AMP guidelines.',
+      'Validated data from diverse sources to develop logical rules for clinical genomic knowledge-base software.'
+    ],
+    tags:['ClinVar','gnomAD','AMP Guidelines','Variant Curation','Oncology']
+  },
+  {
+    title:'Genome Analyst',
+    company:'Medgenome',
+    dates:'12/2021 – 09/2022',location:'Bangalore, India',
+    desc:[
+      'Proficient in variant calling and analysing NGS clinical data with ACMG guidelines for variant classification.',
+      'Skilled in OMIM phenotype ontologies, UCSC genome browser, and IGV software.',
+      'Experienced with dbSNP, Franklin, Varsome, Varseak, gnomAD, ClinVar, BRCA Exchange, Mutation Taster2, Gene Cards.',
+      'Generated reports for interpretation and collaborated with clinicians, patients, and tech support.'
+    ],
+    tags:['ACMG','Variant Calling','NGS','Genomic Reports','UCSC','IGV']
+  },
+  {
+    title:'Research Scientist',
+    company:'Priveel Peptides',
+    dates:'06/2019 – 12/2021',location:'Chennai, India',
+    desc:[
+      'Developed effective strategies for peptide search and analysis based on client project briefs.',
+      'Utilised information databases including NCBI PubMed, PDB, FDA, ZINC, and DrugBank in support of project work.',
+      'Created accurate summary reports and visualisations conveying key insights to clients.'
+    ],
+    tags:['Peptide Analysis','PubMed','PDB','DrugBank','ZINC','Research']
+  }
+];
+const projects=[
+  {
+    emoji:'🧬',name:'AI-Driven Drug Repositioning (GBM)',
+    desc:'Drug repositioning for Glioblastoma using gene regulatory networks, transcriptomics and explainable AI. Analysed subtype classification and heterogeneity shifts.',
+    tags:['Python','GRN','XAI','Glioblastoma','scRNA-seq']
+  },
+  {
+    emoji:'🔬',name:'TNBC Spatiotemporal Phenotypic Plasticity',
+    desc:'Modelled cell-cell communication in Triple-Negative Breast Cancer to reveal phenotypic switching dynamics via mathematical and spatial simulations.',
+    tags:['R','CellChat','TNBC','Feature Selection','Simulation']
+  },
+  {
+    emoji:'🤖',name:'ML-Based Supervised Classification',
+    desc:'Comparative analysis of classification algorithms for IRIS species with assessment of feature influence across multiple supervised learning models.',
+    tags:['Python','Scikit-learn','Supervised Learning','Classification']
+  },
+  {
+    emoji:'🔭',name:'AI-Based Image Analysis (Mitochondria)',
+    desc:'Fine-tuned Napari-Empanada model for mitochondria segmentation, improving accuracy from 70% to 92% through targeted model optimisation.',
+    tags:['Napari','Empanada','Deep Learning','Image Segmentation','Python']
+  },
+  {
+    emoji:'📐',name:'ODE Model Fitting',
+    desc:'Analysed and compared numerical methods to best fit experimental biological models using Python and Copasi.',
+    tags:['Python','Copasi','ODE','Numerical Methods','Systems Biology']
+  },
+  {
+    emoji:'🧫',name:'Large-Scale Genomic Variant Reporting',
+    desc:'Delivered 3,000+ genomic variant reports under clinical timelines, interpreting pathogenic, VUS, and benign variants using ACMG/AMP frameworks.',
+    tags:['ACMG','AMP','Variant Calling','Clinical Genomics','NGS']
+  },
+  {
+    emoji:'🎓',name:'Bachelor\'s Thesis – In Silico Screening of Cembranoids',
+    desc:'Conducted an in silico study to identify cembranoid compounds targeting apoptotic proteins. Performed molecular docking and molecular dynamics simulations using SYBYL-X to evaluate protein–ligand interactions and assess binding affinity. B.S. Abdur Rahman Crescent Institute, Chennai · 2019.',
+    tags:['SYBYL-X','Molecular Docking','Molecular Simulation','Computational Biology']
+  }
+];
+const education=[
+  {
+    icon:'🎓',degree:'M.Tech Biotechnology – Life Science & Technology',
+    institution:'University of Lille, France',
+    dates:'2023 – 2025',
+    gpa:'GPA: 14.75/20 · Rank: 4/17 (Bien)',
+    courses:'Bioinformatics, Machine Learning, Systems Biology, Data Analysis, Python, R, Cell Mechanics, Genetics, Imaging Techniques, Microfluidics'
+  },
+  {
+    icon:'🏫',degree:'B.Tech Cancer Biotechnology',
+    institution:'B.S. Abdur Rahman Institute of Science & Technology, Chennai',
+    dates:'2015 – 2019',
+    gpa:'GPA: 8.7/10',
+    courses:'Cancer Biology, Bioinformatics, Immunology, Biostatistics, Computer Programming · Thesis: AIF1 role in cembranoid-mediated apoptosis'
+  }
+];
+const marqueeItems=[
+  'ONCOLille','CNRS UMR Canther','VELSERA','Medgenome','Priveel Peptides',
+  'University of Lille','Phlam Lab','Precision Oncology','Drug Repositioning',
+  'Computational Biology','Genomics','scRNA-seq','Glioblastoma Research','Cancer Biology'
+];
+
+/* CURSOR */
+const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;dot.style.left=mx+'px';dot.style.top=my+'px';ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.chip,.proj-card,.tl-item,.contact-card,.pub-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='rgba(212,20,90,.5)'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(212,20,90,.4)'});
+});
+
+/* LOADER */
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},2100)});
+
+/* PARTICLES */
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  const COLS=['rgba(45,79,181,0.45)','rgba(74,111,212,0.35)','rgba(212,20,90,0.35)','rgba(0,119,168,0.35)','rgba(180,83,9,0.3)'];
+  const N=55,D=130;
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  addEventListener('resize',resize);resize();
+  for(let i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,col:COLS[Math.floor(Math.random()*COLS.length)],r:1.5+Math.random()*1.5});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<N;i++){
+      const p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.col;ctx.globalAlpha=1;ctx.fill();
+      for(let j=i+1;j<N;j++){
+        const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<D){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=p.col;ctx.globalAlpha=(1-d/D)*.15;ctx.lineWidth=.7;ctx.stroke()}
+      }
+    }
+    ctx.globalAlpha=1;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* MARQUEE */
+const track=document.getElementById('marqueeTrack');
+[...marqueeItems,...marqueeItems].forEach(t=>{track.innerHTML+=`<div class="marquee-item"><span class="marquee-dot"></span>${t}</div>`});
+
+/* SKILL LINES */
+function buildBars(id,data){
+  const wrap=document.getElementById(id);
+  data.forEach(s=>{
+    wrap.innerHTML+=`<div class="skill-item">
+      <span class="skill-name">${s.name}</span>
+      <div class="skill-track"><div class="skill-fill" data-w="${s.w}"></div></div>
+    </div>`;
+  });
+}
+buildBars('skill-bars-bio',skillsBio);
+buildBars('skill-bars-prog',skillsProg);
+
+/* CHIPS */
+document.getElementById('chip-cloud').innerHTML=chips.map(c=>`<span class="chip">${c}</span>`).join('');
+
+/* TIMELINE */
+const tl=document.getElementById('timeline');
+experiences.forEach((e,i)=>{
+  tl.innerHTML+=`<div class="tl-item reveal from-left" style="transition-delay:${i*.1}s">
+    <div class="tl-meta"><span class="tl-date">${e.dates}</span><span class="tl-location">📍 ${e.location}</span></div>
+    <div class="tl-title">${e.title}</div>
+    <div class="tl-company">${e.company}</div>
+    <ul class="tl-desc">${e.desc.map(d=>`<li>${d}</li>`).join('')}</ul>
+    <div class="tl-tags">${e.tags.map(t=>`<span class="tl-tag">${t}</span>`).join('')}</div>
+  </div>`;
+});
+
+/* PROJECTS */
+const pg=document.getElementById('proj-grid');
+projects.forEach((p,i)=>{
+  pg.innerHTML+=`<div class="proj-card reveal from-bottom" style="transition-delay:${(i%3)*.1}s">
+    <span class="proj-emoji">${p.emoji}</span>
+    <div class="proj-name">${p.name}</div>
+    <div class="proj-desc">${p.desc}</div>
+    <div class="proj-tags">${p.tags.map(t=>`<span class="proj-tag">${t}</span>`).join('')}</div>
+  </div>`;
+});
+
+/* EDUCATION */
+const eg=document.getElementById('edu-grid');
+education.forEach((e,i)=>{
+  eg.innerHTML+=`<div class="edu-card reveal from-${i%2===0?'left':'right'}">
+    <div class="edu-icon">${e.icon}</div>
+    <div class="edu-degree">${e.degree}</div>
+    <div class="edu-institution">${e.institution}</div>
+    <div class="edu-dates">${e.dates}</div>
+    <span class="edu-gpa">${e.gpa}</span>
+    <div class="edu-courses" style="margin-top:.6rem;font-size:.77rem;color:var(--muted2)">📚 ${e.courses}</div>
+  </div>`;
+});
+
+/* NAV */
+document.getElementById('navHam').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+/* INTERSECTION OBSERVER */
+function observeAll(){
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(el.classList.contains('_o'))return;el.classList.add('_o');
+    const io=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.1});
+    io.observe(el);
+  });
+  document.querySelectorAll('.skill-fill').forEach(bar=>{
+    if(bar.classList.contains('_o'))return;bar.classList.add('_o');
+    const io=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){
+      e.target.style.width=e.target.dataset.w+'%';
+      setTimeout(()=>e.target.classList.add('done'),700);
+      io.unobserve(e.target);
+    }})},{threshold:.5});
+    io.observe(bar);
+  });
+}
+setTimeout(observeAll,120);
+</script>
+</body>
+</html>
